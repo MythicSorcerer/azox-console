@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MC RCON Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="title">
+          <div class="dot" aria-hidden="true"></div>
+          <div>
+            <h1>MC RCON Console</h1>
+            <p class="subtitle">Live logs + command console</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label>
+            Lines
+            <input id="linesInput" type="number" min="50" max="2000" step="50" />
+          </label>
+          <label>
+            Regex filter
+            <input id="regexInput" type="text" placeholder="e.g. (warn|error)" />
+          </label>
+          <button id="refreshBtn" class="btn">Refresh</button>
+          <div id="statusPill" class="pill">Checking...</div>
+        </div>
+      </header>
+
+      <section class="log-panel">
+        <div class="panel-header">
+          <h2>latest.log</h2>
+          <div class="panel-actions">
+            <span id="logMeta" class="meta"></span>
+          </div>
+        </div>
+        <pre id="logOutput" class="log-output"></pre>
+        <button id="jumpBtn" class="jump">Jump to bottom</button>
+      </section>
+
+      <section class="rcon-output" id="rconOutput"></section>
+
+      <section class="command-bar">
+        <form id="commandForm">
+          <span class="prompt">rcon&gt;</span>
+          <input
+            id="commandInput"
+            type="text"
+            placeholder="Type a command and press Enter"
+            autocomplete="off"
+          />
+          <button class="btn" type="submit">Send</button>
+        </form>
+        <div id="commandStatus" class="command-status">Disconnected</div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
